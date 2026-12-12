@@ -28,6 +28,9 @@ React + Vite website for StoryHourGlobal: Indian stories through audiobooks, ski
 ## Routes
 `#home` `#shop` `#blog` `#post-<id>` `#about` `#book` `#signin` `#library` `#admin`
 
+## Hero theatre
+The home hero opens with closed curtains and the logo. Opening them reveals six real puppet photos (`src/assets/puppets/`); Rama welcomes visitors and every puppet speaks when tapped. To use real children's recordings, add MP3 files to `public/audio/` (see the README there); otherwise the browser voice is used.
+
 ## Notes
 - Products, posts, photos, accounts and bookings are kept in the browser (localStorage). Replace with a backend and real authentication (and Razorpay/Stripe for payments) before production.
 - Admin demo passcode: `storyhour`.

@@ -1,3 +1,9 @@
+import ramaP from "./assets/puppets/rama.webp";
+import sitaP from "./assets/puppets/sita.webp";
+import hanumanP from "./assets/puppets/hanuman.webp";
+import lakshmanP from "./assets/puppets/lakshman.webp";
+import ravanaP from "./assets/puppets/ravana.webp";
+import raniP from "./assets/puppets/rani.webp";
 import NP from "./assets/neelima.jpg";
 import LG from "./assets/logo.webp";
 import L from "./assets/logo-illustration.webp";
@@ -6,3 +12,4 @@ import GP1 from "./assets/gallery-2.webp";
 import GP2 from "./assets/gallery-3.webp";
 export {NP,LG,L};
 export const GP=[GP0,GP1,GP2];
+export const PUPS={rama:ramaP,sita:sitaP,hanuman:hanumanP,lakshman:lakshmanP,ravana:ravanaP,rani:raniP};

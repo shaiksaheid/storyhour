@@ -144,3 +144,22 @@ footer{background:linear-gradient(180deg,#ffffff,#FFF6F7)}
 
 .ann{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--pk);border-radius:30px;padding:4px 14px 4px 5px;font-size:.8rem;font-weight:600;cursor:pointer;box-shadow:0 6px 16px #e6394622;margin-bottom:14px;transition:.25s}.ann:hover{transform:translateY(-2px)}.ann b{background:var(--rd);color:#fff;border-radius:20px;padding:0 10px;font-size:.66rem;letter-spacing:.08em;text-transform:uppercase}
 .alr{margin-top:8px;font-size:.88rem;color:var(--mu)}.alr a{color:var(--rd);font-weight:700;cursor:pointer;text-decoration:underline}
+.theatre{position:relative;max-width:1100px;margin:30px auto 0;height:min(470px,50vw);min-height:225px;border-radius:14px 14px 0 0;overflow:hidden;background:linear-gradient(#fff,#FDF0F1);box-shadow:0 30px 60px #e6394626;z-index:1}
+.valance{position:absolute;top:0;left:0;right:0;height:min(30px,5vw);z-index:12;background:linear-gradient(#8E1522,#C8283A);border-bottom:4px solid #F7D6D9;box-shadow:0 6px 14px #0003}
+.backdrop{position:absolute;inset:30px 17% 26px;border-radius:999px 999px 0 0;background:linear-gradient(#fff,#F7D6D9);opacity:.9}
+.row3{position:absolute;inset:min(30px,5vw) 0 26px;display:grid;grid-template-columns:1fr auto 1fr;padding:0 2%;z-index:2}
+.row3 .g{display:flex;align-items:flex-end;height:100%}.g.l{justify-content:flex-end}.g.r{justify-content:flex-start}.g.c{justify-content:center}
+.p3{display:flex;flex-direction:column;align-items:center;height:100%;transform-origin:50% 0;animation:idle 5s ease-in-out infinite;animation-delay:var(--d);cursor:pointer;position:relative;margin:0 -1.2%;opacity:0;transition:opacity .9s 1.1s}.p3.on{opacity:1}
+.p3 .str{flex:1;min-height:12px;width:1.5px;background:#8a5a2bcc}
+.p3 img{height:min(var(--hp),var(--hv));width:auto;display:block;filter:drop-shadow(0 14px 12px #1f1f1f55);user-select:none;-webkit-user-drag:none;transition:filter .3s}.p3:hover img{filter:drop-shadow(0 14px 12px #1f1f1f55) brightness(1.05)}
+@keyframes idle{0%,100%{transform:rotate(-.9deg)}50%{transform:rotate(.9deg)}}
+.p3.talk{animation:talk .9s ease-in-out infinite}@keyframes talk{0%,100%{transform:rotate(-2.2deg) translateY(0)}25%{transform:rotate(0) translateY(-14px) scale(1.025)}50%{transform:rotate(2.2deg) translateY(-3px)}75%{transform:rotate(0) translateY(-11px) scale(1.02)}}
+.p3 .nm{position:absolute;left:50%;bottom:-19px;transform:translateX(-50%);background:#fff;color:var(--rd);font:700 .62rem 'Inter';letter-spacing:.08em;text-transform:uppercase;padding:1px 9px;border-radius:12px;opacity:0;transition:.3s;white-space:nowrap;box-shadow:0 3px 8px #0002}.p3:hover .nm,.p3.talk .nm{opacity:1}
+.tfloor{position:absolute;left:0;right:0;bottom:0;height:26px;z-index:1;background:linear-gradient(#E6394655,#E6394630);border-top:2px solid #fff}
+.curtain{position:absolute;top:0;bottom:0;width:50.4%;z-index:9;background:linear-gradient(180deg,#0000004d,transparent 22%,transparent 78%,#00000059),repeating-linear-gradient(90deg,#8E1522 0,#B3202F 14px,#E63946 28px,#B3202F 42px,#8E1522 56px);transition:transform 2s cubic-bezier(.65,0,.25,1);box-shadow:0 0 30px #0006}
+.curtain.l{left:0;transform-origin:0 50%;border-right:3px solid #F7D6D9}.curtain.r{right:0;transform-origin:100% 50%;border-left:3px solid #F7D6D9}
+.curtain.l.open{transform:translateX(-21%) scaleX(.34)}.curtain.r.open{transform:translateX(21%) scaleX(.34)}
+.cplaque{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:11;background:#fff;border-radius:18px;padding:16px 26px 18px;text-align:center;box-shadow:0 20px 50px #0005;transition:opacity .6s,transform .6s}.cplaque.gone{opacity:0;transform:translate(-50%,-50%) scale(.85);pointer-events:none}
+.cplaque img{height:clamp(40px,7vw,66px);width:auto}.cplaque p{margin:4px 0 10px;font-size:.78rem;color:var(--mu);letter-spacing:.06em}.cplaque .btn{margin:0}
+.bub{position:absolute;top:min(38px,6vw);bottom:auto;transform:translateX(-50%);z-index:13}
+@media(max-width:560px){.cplaque{padding:10px 14px 12px}.cplaque p{display:none}.cplaque .btn{padding:8px 14px;font-size:.68rem}.p3 .nm{display:none}.bub{width:170px;font-size:.7rem}}

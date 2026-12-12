@@ -1,32 +1,44 @@
 import React,{useState,useEffect,useRef} from "react";
 import {Av,LINES,Talky} from "../components/Voice";
 import {hasV,speak} from "../lib/utils";
-import {L} from "../assets";
+import {L,LG,PUPS} from "../assets";
 import {Arm,Cheeks,Eyes,Feet,GO,INK,Props,Pup,RD,Smile,Str} from "../components/Puppets";
 import {I} from "../components/Icon";
 import {ACC,BENE,FACE,HAIR,HOW,LEVELS,OFFER,OUT,PF,SAFE,SKILLS,SKT,STEPS,WHO,WHY,WS,Z} from "../data";
 import {Faq,Gal,Head,Num,Plans,R,Rows,Words} from "../components/Ui";
-export function Hero({go,user}){const r=useRef();const [act,setAct]=useState(-1);const [txt,setTxt]=useState("");const [play,setPlay]=useState(false);
-const tm=useRef(),tok=useRef(0),ti=useRef(0),busy=useRef(false);
-const W2=[[19,150],[19,150],[24,190],[19,150],[22,170]];
-const talk=(i,sound,done)=>{clearTimeout(tm.current);busy.current=true;const my=++ti.current;const L=LINES[i],ok=hasV(L.lang),t=ok?L.text:L.en;setAct(i);setTxt(t);
-const t0=Date.now();const fin=()=>{if(my!==ti.current)return;tm.current=setTimeout(()=>{if(my!==ti.current)return;setAct(-1);busy.current=false;done&&done()},Math.max(450,3000-(Date.now()-t0)))};
-if(sound&&window.speechSynthesis)speak(t,ok?L.lang:"en-IN",L.pitch,L.rate,fin);else tm.current=setTimeout(fin,Math.max(3200,t.length*65))};
-const stop=()=>{tok.current++;ti.current++;clearTimeout(tm.current);try{speechSynthesis.cancel()}catch(e){}setAct(-1);setPlay(false);busy.current=false};
-const run=(i,k)=>{if(k!==tok.current)return;if(i>4){setPlay(false);return}talk(i,true,()=>run(i+1,k))};
-const start=()=>{if(play){stop();return}stop();const k=tok.current;setPlay(true);run(0,k)};
-const click=i=>{stop();talk(i,true)};
-useEffect(()=>{try{speechSynthesis.getVoices()}catch(e){}let n=0;const id=setInterval(()=>{if(!busy.current)talk(n++%5,false)},7000);return()=>{clearInterval(id);clearTimeout(tm.current);try{speechSynthesis.cancel()}catch(e){}}},[]);
-const mv=e=>{const b=r.current.getBoundingClientRect();const x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;r.current.style.setProperty("--ry",x*22+"deg");r.current.style.setProperty("--rx",-y*8+"deg")};
+const REC=k=>import.meta.env.BASE_URL+"audio/"+k+".mp3";
+const CAST=[
+{k:"rani",img:PUPS.rani,name:"Rani",hp:248,hv:22.5,lang:"en-IN",text:"Namaste! Join us at Story Hour for puppets, music and tales from India.",pitch:1.35,rate:.95},
+{k:"ravana",img:PUPS.ravana,name:"Ravana",hp:297,hv:27.0,lang:"en-IN",text:"Ha ha! I am Ravana. Ten heads, ten stories, and I will tell them all to you!",pitch:.55,rate:.88,deep:1},
+{k:"sita",img:PUPS.sita,name:"Sita",hp:248,hv:22.5,lang:"te-IN",text:"నమస్తే! నేను సీత. స్టోరీ అవర్‌కి స్వాగతం. కథలు వినండి, కొత్త మాటలు నేర్చుకోండి!",en:"Namaste! I am Sita. Welcome to Story Hour. Listen to tales and learn new words!",pitch:1.4,rate:.95},
+{k:"rama",img:PUPS.rama,name:"Rama",hp:288,hv:26.1,lang:"en-IN",text:"Hi! Welcome to the world of Story Hour Global!",pitch:1.6,rate:.92},
+{k:"lakshman",img:PUPS.lakshman,name:"Lakshman",hp:279,hv:25.2,lang:"en-IN",text:"I am Lakshman. Our stories are full of courage, friendship and adventure!",pitch:1.25,rate:.95},
+{k:"hanuman",img:PUPS.hanuman,name:"Hanuman",hp:292,hv:26.6,lang:"hi-IN",text:"नमस्ते बच्चों! मैं हनुमान हूँ। आओ, मेरे साथ कहानियों की दुनिया में उड़ो!",en:"Namaste children! I am Hanuman. Come, fly with me into the world of stories!",pitch:1.1,rate:.95}];
+export function Hero({go,user}){const st=useRef();const els=useRef([]);const [open,setOpen]=useState(false);const [act,setAct]=useState(-1);const [txt,setTxt]=useState("");const [bx,setBx]=useState(300);
+const tm=useRef(),ti=useRef(0),aud=useRef(),auto=useRef();
+const stop=()=>{ti.current++;clearTimeout(tm.current);try{speechSynthesis.cancel()}catch(e){}if(aud.current){try{aud.current.pause()}catch(e){}aud.current=null}setAct(-1)};
+const say=(i,sound)=>{stop();const my=++ti.current;const p=CAST[i];const ok=!p.en||hasV(p.lang);const t=ok?p.text:p.en;setAct(i);setTxt(t);
+try{const r=els.current[i].getBoundingClientRect(),s=st.current.getBoundingClientRect();setBx(r.left-s.left+r.width/2)}catch(e){}
+const end=()=>{if(my!==ti.current)return;tm.current=setTimeout(()=>{if(my===ti.current)setAct(-1)},500)};
+const t0=Date.now();const fin=()=>setTimeout(end,Math.max(0,3000-(Date.now()-t0)));
+if(!sound){tm.current=setTimeout(end,Math.max(3200,t.length*70));return}
+let used=false;const tts=()=>{if(used)return;used=true;speak(t,ok?p.lang:"en-IN",p.pitch,p.rate,fin,p.deep)};
+try{const a=new Audio(REC(p.k));aud.current=a;a.onended=fin;a.onerror=tts;const pr=a.play();pr&&pr.catch&&pr.catch(tts)}catch(e){tts()}};
+const openIt=sound=>{if(open)return;clearTimeout(auto.current);setOpen(true);setTimeout(()=>say(3,sound),2000)};
+useEffect(()=>{try{speechSynthesis.getVoices()}catch(e){}auto.current=setTimeout(()=>openIt(false),5500);return()=>{clearTimeout(auto.current);clearTimeout(tm.current);try{speechSynthesis.cancel()}catch(e){}}},[]);
+const P3=i=>{const p=CAST[i];return <div key={p.k} ref={e=>els.current[i]=e} className={"p3"+(act===i?" talk":"")+(open?" on":"")} style={{"--hp":p.hp+"px","--hv":p.hv+"vw","--d":(i*-.9)+"s"}} onClick={()=>open&&say(i,true)} role="button" tabIndex={0} aria-label={"Hear "+p.name} onKeyDown={e=>e.key==="Enter"&&open&&say(i,true)}><i className="str"/><img src={p.img} alt={p.name+" puppet"} draggable="false"/><span className="nm">{p.name}</span></div>};
 return <><section className="hero"><img className="ill" data-px=".14" src={L} alt=""/>
-<span className="fl" style={{left:"12%",top:"52%",color:GO}}><I n="star"/></span><span className="fl" style={{right:"12%",top:"38%",color:RD,animationDelay:"-2s"}}><I n="star"/></span><span className="fl" style={{right:"5%",top:"72%",color:GO,fontSize:20,animationDelay:"-4s"}}><I n="star"/></span>
+<span className="fl" style={{left:"12%",top:"52%",color:GO}}><I n="star"/></span><span className="fl" style={{right:"12%",top:"38%",color:RD,animationDelay:"-2s"}}><I n="star"/></span>
 <div className="w c" data-px="-.05" style={{maxWidth:720}}><a className="ann" onClick={()=>go("book")}><b>New</b> Design Technology Studio: design your own puppet <I n="arrow"/></a><br/><span className="tag">Indian stories · Audio · Puppets</span>
 <h1>Stories that move.<br/><span className="hl">Language that lasts.</span></h1>
 <p className="lead">Puppet shows, audiobooks and storytelling workshops that help children fall in love with Indian stories and grow in English, Hindi and Telugu.</p>
 <button className="btn" onClick={()=>go("book")}>Book a Session <I n="arrow"/></button><button className="btn y" onClick={()=>go("shop")}>Explore Stories</button>{!user&&<div className="alr">Already have an account? <a onClick={()=>go("signin")}>Sign in</a></div>}</div>
-<div className="scene" ref={r} onPointerMove={mv} onPointerLeave={()=>{r.current.style.setProperty("--ry","0deg");r.current.style.setProperty("--rx","0deg")}}>
-<div className="rig">{[0,1,2,3,4].map(i=><div className={"pz"+(act===i?" talk":"")} key={i} onClick={()=>click(i)} style={{"--z":Z[i]+"px"}}><Pup k={i} w={`min(${W2[i][0]}vw,${W2[i][1]}px)`}/></div>)}</div>{act>=0&&<b className="bub" key={act} style={{left:`clamp(115px,${[14,31,50,69,86][act]}%,calc(100% - 115px))`}}>{txt}</b>}</div>
-<div className="c" style={{padding:"10px 0 18px",position:"relative",zIndex:3}}><button className="btn s" onClick={start}><I n={play?"stop":"vol"}/> {play?"Stop":"Hear the puppets"}</button><p className="hint">or tap any puppet to hear it speak</p></div></section>
+<div className="theatre" ref={st}><div className="valance"/><div className="backdrop"/>
+<div className="row3"><div className="g l">{[0,1,2].map(P3)}</div><div className="g c">{P3(3)}</div><div className="g r">{[4,5].map(P3)}</div></div><div className="tfloor"/>
+<div className={"curtain l"+(open?" open":"")}/><div className={"curtain r"+(open?" open":"")}/>
+{act>=0&&<b className="bub" key={act} style={{left:`clamp(115px,${bx}px,calc(100% - 115px))`}}>{txt}</b>}
+<div className={"cplaque"+(open?" gone":"")}><img src={LG} alt="StoryHourGlobal"/><p>The show is about to begin</p><button className="btn" onClick={()=>openIt(true)}>Open the curtains</button></div></div>
+<div className="c" style={{padding:"14px 0 20px",position:"relative",zIndex:3}}><button className="btn s" onClick={()=>open?say(3,true):openIt(true)}><I n="vol"/> {open?"Replay welcome":"Open with sound"}</button><p className="hint">Tap any puppet to hear it speak</p></div></section>
 <div className="mq"><div>{[0,1,2,3].map(k=><React.Fragment key={k}><span>English</span><I n="star"/><span>हिन्दी</span><I n="star"/><span>తెలుగు</span><I n="star"/><span>Puppet Shows</span><I n="star"/><span>Audiobooks</span><I n="star"/></React.Fragment>)}</div></div></>}
 export function Resume(){const r=useRef();const mv=e=>{const b=r.current.getBoundingClientRect();const x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;r.current.style.transform=`perspective(900px) rotateY(${x*10}deg) rotateX(${-y*8}deg)`};
 return <div className="rs-w rv"><div className="rs" ref={r} onPointerMove={mv} onPointerLeave={()=>r.current.style.transform=""}><i className="pin"/>
