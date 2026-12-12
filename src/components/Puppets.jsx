@@ -1,5 +1,5 @@
 import React,{useState,useEffect,useRef} from "react";
-export const SK="#F0B48A",INK="#1f1f1f",GO="#F2B134",RD="#e63946";
+export const SK="#F0B48A",INK="#273244",GO="#FBBF24",RD="#E04444";
 export const Eyes=({y=68,dx=13})=><g><circle cx={80-dx} cy={y} r="5.6" fill="#fff"/><circle cx={80+dx} cy={y} r="5.6" fill="#fff"/><circle cx={80-dx} cy={y+.6} r="3.5" fill={INK}/><circle cx={80+dx} cy={y+.6} r="3.5" fill={INK}/><circle cx={81.4-dx} cy={y-.8} r="1.2" fill="#fff"/><circle cx={81.4+dx} cy={y-.8} r="1.2" fill="#fff"/></g>;
 export const Smile=({y=84})=><path className="mouth" style={{transformOrigin:`80px ${y+4}px`}} d={`M70 ${y} Q80 ${y+9} 90 ${y}`} stroke={INK} strokeWidth="2.4" fill="none" strokeLinecap="round"/>;
 export const Cheeks=({y=80})=><g fill="#ff8f8f" opacity=".5"><circle cx="58" cy={y} r="6"/><circle cx="102" cy={y} r="6"/></g>;

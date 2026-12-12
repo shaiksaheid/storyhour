@@ -1,8 +1,8 @@
 import React,{useState,useEffect,useRef} from "react";
-import {FAQ,PLANS,TL} from "../data";
+import {FAQ,PLANS,WEB_WORKSHOPS} from "../data";
 import {I} from "./Icon";
 import {GO,Pup,RD} from "./Puppets";
-import {GP,NP} from "../assets";
+import {ART,GP} from "../assets";
 import {TalkSvg} from "./Voice";
 export const R=i=>({"--d":i*90+"ms"});
 export function Num({to}){const [v,setV]=useState(0);const r=useRef();
@@ -17,9 +17,16 @@ export const Deco=({d})=><svg className="dc" viewBox="0 0 220 170"><g fill="#fff
 {d==="flower"&&<g transform="translate(140 -2)">{[0,72,144,216,288].map(a=><ellipse key={a} cx="40" cy="38" rx="7" ry="12" fill="#F29DB8" transform={`rotate(${a} 40 50)`}/>)}<circle cx="40" cy="50" r="7" fill={GO}/></g>}
 {d==="head"&&<><path d="M152 62 a24 24 0 0 1 48 0" stroke={RD} strokeWidth="6" fill="none"/><rect x="146" y="60" width="10" height="18" rx="5" fill={RD}/><rect x="196" y="60" width="10" height="18" rx="5" fill={RD}/></>}
 <path d="M0 138 Q55 104 115 130 T220 118 V170 H0Z" fill="#fff" opacity=".6"/><path d="M0 154 Q70 130 140 150 T220 146 V170 H0Z" fill="#fff" opacity=".9"/></svg>;
-export const Rows=({a,i0})=>a.map((o,i)=><div className="row rv" style={R(i)} key={i}><span className="ib"><I n={o[0]}/></span><div><h3>{o[1]}</h3><p>{o[2]}</p></div></div>);
+export const Rows=({a,cols=2})=><div className={cols===3?"grid3":"grid2"}>{a.map((o,i)=><div className={"card rv"+(cols===2&&a.length===5&&i===0?" span2":"")} style={R(i)} key={i}><span className={"ib ib"+(i%4)}><I n={o[0]}/></span><div><h3>{o[1]}</h3><p>{o[2]}</p></div></div>)}</div>;
 export const Cv=({p})=><div className="pp"><Pup k={p} w="82px" crop/></div>;
-export const Gal=({rev,ph})=>{const pics=[...(ph&&ph.g||[]),...GP,NP].map(s=>["",s,0,"img"]);const b=[];for(let i=0;i<Math.max(pics.length,TL.length);i++){if(pics[i])b.push(pics[i]);if(TL[i])b.push(TL[i])}const L2=rev?[...b].reverse().map(t=>t[3]==="img"?t:[t[0],t[1],(t[2]+2)%7,t[3]]):b;return <div className="gw"><div className={"gal"+(rev?" r":"")}>{[...L2,...L2].map((t,i)=><Tile t={t} key={i}/>)}</div></div>};
-export const Tile=({t})=>t[3]==="img"?<div className="tile"><img className="ti" src={t[1]} alt="Story Hour moment"/></div>:<div className="tile" style={{background:t[1]}}><Deco d={t[3]}/><TalkSvg k={t[2]} w="80px"/><span>{t[0]}</span></div>;
-export const Plans=({cur,onPick})=>PLANS.map((p,i)=><div className={"row sh plan rv"+(cur===p[0]?" cur":"")} style={R(i)} key={p[0]}><div className="pr2"><b>{p[2]}</b><small>{p[3]}</small></div><div className="mid"><h3>{p[1]} Story Pass</h3><ul>{p[4].map(x=><li key={x}><I n="check"/>{x}</li>)}</ul></div><button className="btn s" onClick={()=>onPick(p[0])}>{cur===p[0]?"Current plan":"Choose "+p[1]}</button></div>);
-export const Cover=({p})=>p.img?<img className="cv-img" src={p.img} alt=""/>:<div className="cv-ph" style={{background:["#FDE3E6","#F2F2F2","#FFF1F3"][p.id%3]}}><Pup k={p.puppet||0} w="76px" crop/></div>;
+export const Gal=({rev,ph})=>{const custom=(ph&&ph.g||[]).map((s,i)=>["StoryHour Workshop",s,i,"img"]);const web=WEB_WORKSHOPS.map((w,i)=>[w[0],w[1],i,"img"]);const b=[...custom,...web];const L2=rev?[...b].reverse():b;return <div className="gw"><div className={"gal"+(rev?" r":"")}>{[...L2,...L2].map((t,i)=><Tile t={t} idx={i} key={i}/>)}</div></div>};
+export const Tile=({t,idx=0})=>t[3]==="img"?<div className="tile"><img className="ti" src={t[1]} alt={t[0]||"Story Hour workshop"} loading="lazy" onError={e=>{const fb=GP[idx%GP.length];if(e.currentTarget.src!==fb)e.currentTarget.src=fb}}/>{t[0]&&<span>{t[0]}</span>}</div>:<div className="tile" style={{background:t[1]}}><Deco d={t[3]}/><TalkSvg k={t[2]} w="80px"/><span>{t[0]}</span></div>;
+export const Plans=({cur,onPick})=><div className="grid2">{PLANS.map((p,i)=><div className={"card plan rv"+(cur===p[0]?" cur":"")} style={R(i)} key={p[0]}><div className="pr2"><b>{p[2]}</b><small>{p[3]}</small></div><div className="mid"><h3>{p[1]} Story Pass</h3><ul>{p[4].map(x=><li key={x}><I n="check"/>{x}</li>)}</ul></div><button className="btn s" onClick={()=>onPick(p[0])}>{cur===p[0]?"Current plan":"Choose "+p[1]}</button></div>)}</div>;
+const POST_ARTS=["wsGames","ramayanaScene","wsCraft","wsTheatre"];
+export const Cover=({p})=>{
+  if(p.img)return <img className="cv-img" src={p.img} alt={p.title||""}/>;
+  const artKey=p.art||POST_ARTS[(p.id||0)%POST_ARTS.length];
+  return <div className="cv-ph" style={{background:["#F8FAFF","#FFF5F5","#FFFBEB"][p.id%3]}}>
+    <img className="cv-art-img" src={ART[artKey]||ART.wsCircle} alt={p.title||"StoryHour"}/>
+  </div>;
+};
