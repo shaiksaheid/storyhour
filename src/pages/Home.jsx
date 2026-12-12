@@ -12,9 +12,9 @@ const CAST=[
   {k:"rani",img:PUPS.rani,name:"Rani",role:"Story Host",desc:"Warm, expressive and ready to introduce music and timeless tales from around the world.",hp:248,hv:22.5,sx:"clamp(-10px,-0.7vw,-4px)",lang:"en-IN",text:"Namaste! Join us at Story Hour for puppets, music and global tales.",pitch:1.58,rate:1.0},
   {k:"ravana",img:PUPS.ravana,name:"Ravana",role:"Ten-Headed Scholar",desc:"Dramatic and theatrical, bringing ten voices and big lessons to the stage.",hp:292,hv:26.5,sx:"clamp(-32px,-2.2vw,-14px)",lang:"en-IN",text:"Ha ha! I am Ravana. Ten heads, ten stories, and I will tell them all to you!",pitch:1.46,rate:.96},
   {k:"sita",img:PUPS.sita,name:"Sita",role:"Voice of Grace",desc:"Gentle and poetic, helping children connect with Telugu, world stories and heritage.",hp:248,hv:22.5,sx:"clamp(-10px,-0.7vw,-4px)",lang:"te-IN",text:"నమస్తే పిల్లలూ!  నా పేరు సీత. స్టోరీ అవర్‌కి స్వాగతం! రండి, కథలు విందాం, కొత్త పదాలు నేర్చుకుందాం!",en:"Namaste! I am Sita. Welcome to Story Hour. Listen to tales and learn new words!",pitch:1.62,rate:1.0},
-  {k:"rama",img:PUPS.rama,name:"Rama",role:"Hero of the Epic",desc:"Calm, kind and courageous — welcoming every young listener to Story Hour Global.",hp:288,hv:26.1,sx:"clamp(-34px,-2.4vw,-15px)",lang:"en-IN",text:"Hi! Welcome to the world of Story Hour Global!",pitch:1.64,rate:.98},
-  {k:"lakshman",img:PUPS.lakshman,name:"Lakshman",role:"Loyal Adventurer",desc:"Energetic and devoted, sharing stories of friendship, duty and adventure.",hp:279,hv:25.2,sx:"clamp(-30px,-2.1vw,-13px)",lang:"en-IN",text:"I am Lakshman. Our stories are full of courage, friendship and adventure!",pitch:1.54,rate:1.0},
-  {k:"hanuman",img:PUPS.hanuman,name:"Hanuman",role:"Mighty Storyteller",desc:"Playful and fearless, leading children on joyful adventures in Hindi and English.",hp:292,hv:26.6,sx:"clamp(-40px,-2.8vw,-18px)",lang:"hi-IN",text:"नमस्ते बच्चों! मैं हनुमान हूँ। आओ, मेरे साथ कहानियों की दुनिया में उड़ो!",en:"Namaste children! I am Hanuman. Come, fly with me into the world of stories!",pitch:1.56,rate:1.0}
+  {k:"rama",img:PUPS.rama,name:"Rama",role:"Hero of the Epic",desc:"Calm, kind and courageous — welcoming every young listener to Story Hour Global.",hp:288,hv:26.1,sx:"clamp(-34px,-2.4vw,-15px)",sb:"-22px",lang:"en-IN",text:"Hi! Welcome to the world of Story Hour Global!",pitch:1.64,rate:.98},
+  {k:"lakshman",img:PUPS.lakshman,name:"Lakshman",role:"Loyal Adventurer",desc:"Energetic and devoted, sharing stories of friendship, duty and adventure.",hp:279,hv:25.2,sx:"clamp(-30px,-2.1vw,-13px)",sb:"-18px",lang:"en-IN",text:"I am Lakshman. Our stories are full of courage, friendship and adventure!",pitch:1.54,rate:1.0},
+  {k:"hanuman",img:PUPS.hanuman,name:"Hanuman",role:"Mighty Storyteller",desc:"Playful and fearless, leading children on joyful adventures in Hindi and English.",hp:292,hv:26.6,sx:"clamp(-40px,-2.8vw,-18px)",sb:"-24px",lang:"hi-IN",text:"नमस्ते बच्चों! मैं हनुमान हूँ। आओ, मेरे साथ कहानियों की दुनिया में उड़ो!",en:"Namaste children! I am Hanuman. Come, fly with me into the world of stories!",pitch:1.56,rate:1.0}
 ];
 const STAGE_ORDER=[0,2,4,3,5,1];
 
@@ -107,7 +107,7 @@ export function Hero({go,user}){
 
   const P3=i=>{
     const p=CAST[i];
-    return <div key={p.k} ref={e=>els.current[i]=e} className={"p3"+(act===i?" talk":"")+(open?" on":"")} style={{"--hp":p.hp+"px","--hv":p.hv+"vw","--sx":p.sx,"--d":(i*-.9)+"s"}} onClick={()=>open&&say(i,true,true)} role="button" tabIndex={0} aria-label={"Hear "+p.name} onKeyDown={e=>e.key==="Enter"&&open&&say(i,true,true)}>
+    return <div key={p.k} ref={e=>els.current[i]=e} className={"p3"+(act===i?" talk":"")+(open?" on":"")} style={{"--hp":p.hp+"px","--hv":p.hv+"vw","--sx":p.sx,"--sb":p.sb||"-4px","--d":(i*-.9)+"s"}} onClick={()=>open&&say(i,true,true)} role="button" tabIndex={0} aria-label={"Hear "+p.name} onKeyDown={e=>e.key==="Enter"&&open&&say(i,true,true)}>
       <i className="str"/><img src={p.img} alt={p.name+" puppet"} draggable="false"/><span className="nm">{p.name}</span>
     </div>;
   };
@@ -117,7 +117,10 @@ export function Hero({go,user}){
     <span className="fl fl-l" style={{left:"12%",top:"52%",color:GO}}><I n="star"/></span>
     <span className="fl fl-r" style={{right:"12%",top:"38%",color:RD,animationDelay:"-2s"}}><I n="star"/></span>
     <div className="w c" data-px="-.05" style={{maxWidth:760}}>
-      <a className="ann" onClick={()=>go("book")}><b>New</b> Live Puppet Shows &amp; Storytelling Workshops <I n="arrow"/></a><br/>
+      <a className="ann" onClick={()=>go("skill2027")}>
+        <span className="ann-top"><b>New</b> <span>Skill Development Program 2027</span></span>
+        <span className="ann-sub">Starts May 2027 <I n="arrow"/></span>
+      </a><br/>
       <span className="tag">Global stories · Audio · Puppets</span>
       <h1>Stories that move.<br/><span className="hl">Language that lasts.</span></h1>
       <p className="lead">Puppet shows, audiobooks and storytelling workshops that help children fall in love with global stories and grow in English, Hindi and Telugu.</p>
@@ -140,27 +143,11 @@ export function Hero({go,user}){
 }
 
 function HeroFriends(){
-  const [act,setAct]=useState(-1);
-  const tm=useRef(),ti=useRef(0),aud=useRef();
-  const stop=()=>{
-    ti.current++;clearTimeout(tm.current);
-    try{speechSynthesis.cancel()}catch(e){}
-    if(aud.current){try{aud.current.pause()}catch(e){}aud.current=null}
-    setAct(-1);
-  };
-  const speakFriend=i=>{
-    stop();
-    const my=++ti.current;
-    setAct(i);
-    const fin=()=>{if(my===ti.current)tm.current=setTimeout(()=>{if(my===ti.current)setAct(-1)},350)};
-    playCastLine(i,true,aud,fin);
-  };
-  useEffect(()=>()=>{clearTimeout(tm.current);if(aud.current){try{aud.current.pause()}catch(e){}}},[]);
-  return <div className="grid3">
+  return <div className="grid3 friends-grid">
     {STAGE_ORDER.map((idx,pos)=>{
-      const p=CAST[idx],on=act===idx;
-      return <div className={"card pcard rv"+(on?" talk":"")} style={R(pos)} key={p.k} onClick={()=>speakFriend(idx)} role="button" tabIndex={0} onKeyDown={e=>e.key==="Enter"&&speakFriend(idx)} aria-label={"Hear "+p.name}>
-        <div className="pav"><img src={p.img} alt={p.name+" puppet"}/><span className="vi"><I n="vol"/></span></div>
+      const p=CAST[idx];
+      return <div className="card pcard rv" style={R(pos)} key={p.k}>
+        <div className="pav"><img src={p.img} alt={p.name+" puppet"}/></div>
         <div className="pbody">
           <span className="lg">{p.role}</span>
           <h3>{p.name}</h3>
@@ -282,7 +269,7 @@ export function Home({go,ph,addNews,user}){
         <p className="big"><Words t="StoryHourGlobal is a global storytelling platform that brings world folklore, history, culture and beloved Indian epics to life through audio and live performances."/></p>
         <p className="rv" style={{color:"var(--mu)"}}>In simple words, it is where children and families can listen to, experience and explore stories from India and around the world as audiobooks, skits and puppet shows.</p>
       </div>
-      <div className="rv"><StoryArt kind="listening"/></div>
+      <div className="rv"><StoryArt kind="listening" className="home-listen-art"/></div>
     </div></section>
     <section className="band b3"><div className="w wide"><Head tag="How it works" t="Four steps to your first story"/>
       <div className="grid2">{HOW.map((s,i)=><div className="card rv" style={R(i)} key={i}><span className="n">0{i+1}</span><div><h3>{s[0]}</h3><p>{s[1]}</p></div></div>)}</div>
@@ -297,8 +284,8 @@ export function Home({go,ph,addNews,user}){
         <div><Head tag="Our workshops" t="Hands-on fun for young minds"/><p className="rv" style={{color:"var(--mu)"}}>Interactive sessions where children listen, craft puppets, speak across languages and build stage confidence together.</p></div>
         <div className="rv"><StoryArt kind="ramayanaScene" className="ws-head-art"/></div>
       </div>
-      <div className="grid2">{WS.map((o,i)=><div className="card wcard rv" style={R(i)} key={i}><div className="ws-art"><img src={ART[o[2]]||ART.wsCircle} alt={o[0]} loading="lazy"/></div><div className="mid"><h3>{o[0]}</h3><p>{o[1]}</p><div style={{marginTop:6,display:"flex",gap:6,flexWrap:"wrap"}}>{o[3].map(x=><span className="lg" key={x}>{x}</span>)}</div><button className="btn s y" style={{marginTop:8,marginLeft:0}} onClick={()=>go("book")}>Book a Session</button></div></div>)}</div></div></section>
-    <section className="band"><div className="w wide"><Head tag="Meet the puppets" t="Your new story friends" c/><p className="hint c" style={{marginBottom:22}}>Tap any puppet to hear it speak</p><HeroFriends/></div></section>
+      <div className="grid2 ws-grid">{WS.map((o,i)=><div className="card wcard rv" style={R(i)} key={i}><div className="ws-art"><img src={ART[o[2]]||ART.wsCircle} alt={o[0]} loading="lazy"/></div><div className="mid"><h3>{o[0]}</h3><p>{o[1]}</p><div style={{marginTop:6,display:"flex",gap:6,flexWrap:"wrap"}}>{o[3].map(x=><span className="lg" key={x}>{x}</span>)}</div><button className="btn s y" style={{marginTop:8,marginLeft:0}} onClick={()=>go("book")}>Book a Session</button></div></div>)}</div></div></section>
+    <section className="band"><div className="w wide"><Head tag="Meet the puppets" t="Your new story friends" c/><HeroFriends/></div></section>
     <section className="band b1"><div className="w wide"><Head tag="Story levels" t="Stories for every age"/>
       <div className="grid3">{LEVELS.map((o,i)=><div className="card rv" style={R(i)} key={i}><span className="n">0{i+1}</span><div><h3>{o[0]}</h3><span className="lg" style={{marginBottom:6}}>{o[1]}</span><p>{o[2]}</p></div></div>)}</div></div></section>
     <section className="band"><div className="w wide"><Head tag="Who it is for" t="Made for curious listeners"/><Rows a={WHO}/></div></section>

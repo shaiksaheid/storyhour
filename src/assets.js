@@ -18,6 +18,9 @@ import wsGamesArt from "./assets/art/ws-games.png";
 import ramayanaSceneArt from "./assets/art/ramayana-scene.png";
 import parachuteOpenArt from "./assets/art/parachute-open.png";
 import parachuteClosedArt from "./assets/art/parachute-closed.png";
+import courseStorytellersArt from "./assets/art/course-storytellers.png";
+import courseDiyKitArt from "./assets/art/course-diy-kit.png";
+import coursePodcastArt from "./assets/art/course-podcast.png";
 
 export {NP,LG,L};
 export const GP=[wsCircleArt,wsCraftArt,wsTheatreArt,wsGamesArt,ramayanaSceneArt,NP];
@@ -35,5 +38,8 @@ export const ART={
   wsGames:wsGamesArt,
   ramayanaScene:ramayanaSceneArt,
   parachuteOpen:parachuteOpenArt,
-  parachuteClosed:parachuteClosedArt
+  parachuteClosed:parachuteClosedArt,
+  courseStorytellers:courseStorytellersArt,
+  courseDiyKit:courseDiyKitArt,
+  coursePodcast:coursePodcastArt
 };

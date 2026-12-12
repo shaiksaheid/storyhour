@@ -79,6 +79,25 @@ export function Shop({items,add,go,user}){
           </article>
         ))}
       </div>
+
+      <div className="courses-sec rv">
+        <div className="courses-head">
+          <span className="tag">Structured Learning</span>
+          <h2>Courses Offered by Us</h2>
+        </div>
+        <div className="course-card" onClick={()=>go&&go("skill2027")} role="button" tabIndex={0} onKeyDown={e=>e.key==="Enter"&&go&&go("skill2027")}>
+          <div className="course-art"><img src={ART.courseStorytellers} alt="Skill Development 2027 Program"/></div>
+          <div className="course-body">
+            <div className="course-kicker"><em>New</em><span>Starts May 2027 · 10-Month Program · DIY Kit Included</span></div>
+            <h3>Skill Development 2027</h3>
+            <p>A 10-month guided program featuring Narrator &amp; Writer modules, monthly tests with a Nickname Scoreboard, a home-delivered DIY Puppet Kit, partner puppet creation, a YouTube podcast finale, and a completion certificate.</p>
+            <div className="course-foot">
+              <div className="course-price"><small>Complete 10-Month Program + DIY Kit</small><b>₹20,000</b></div>
+              <span className="btn s">Explore Course Details <I n="arrow"/></span>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
 
     {sel&&<div className="mbg" onClick={()=>setSel(null)} role="dialog" aria-modal="true" aria-label={sel.title}>

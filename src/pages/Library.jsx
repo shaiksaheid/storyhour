@@ -1,14 +1,32 @@
-import React,{useState,useEffect,useRef} from "react";
+import React from "react";
 import {I} from "../components/Icon";
-import {LM,hasV,speak} from "../lib/utils";
-import {Plans,R,Words} from "../components/Ui";
-import {Av} from "../components/Voice";
-export function Library({user,items,setPlan,go}){const [lang,setLang]=useState("All");const [pl,setPl]=useState(-1);
-if(!user)return <section className="band b1" style={{paddingTop:150,minHeight:"70vh"}}><div className="w c"><h2>Sign in to open your library</h2><p style={{color:"var(--mu)"}}>Create a free account to preview stories, or subscribe for the full library.</p><button className="btn" onClick={()=>go("signin")}>Sign in <I n="arrow"/></button></div></section>;
-const sub=!!user.plan,list=items.filter(p=>p.lang!=="Live Show"&&(lang==="All"||p.lang===lang));
-const play=(p,full)=>{setPl(p.id);const lc=LM[p.lang]||"en-IN";speak(full?p.title+". "+p.desc:p.title+". A short preview.",hasV(lc)?lc:"en-IN",1,.95,()=>setPl(-1))};
-const stop=()=>{try{speechSynthesis.cancel()}catch(e){}setPl(-1)};
-return <section className="band b1" style={{paddingTop:130,minHeight:"80vh"}}><div className="w"><div className="c rv"><span className="tag">My library</span><h2><Words t={"Hello, "+user.nick+"!"}/></h2><p style={{color:"var(--mu)"}}>{sub?"Your "+user.plan+" Story Pass is active. Press listen on any story.":"You can preview every story. Subscribe to listen in full."}</p></div>
-{!sub&&<div style={{marginBottom:26}}><Plans cur={user.plan} onPick={setPlan}/><small style={{color:"var(--mu)"}}>Demo checkout: no payment is taken.</small></div>}
-<div className="pls" style={{justifyContent:"center",margin:"0 0 18px"}}>{["All","English","Hindi","Telugu"].map(l=><button key={l} className={"pl"+(lang===l?" on":"")} onClick={()=>setLang(l)}>{l}</button>)}</div>
-{list.map((p,i)=><div className="row sh rv" style={R(i)} key={p.id}><Av k={p.puppet}/><div className="mid"><span className="lg">{p.lang}</span><h3 style={{margin:"6px 0 2px"}}>{p.title}</h3><p>{p.desc}</p></div><div className="c">{pl===p.id?<><span className="eq"><i/><i/><i/></span><button className="btn s y" onClick={stop}>Stop</button></>:<button className="btn s" onClick={()=>play(p,sub)}><I n={sub?"play":"lock"}/> {sub?"Listen":"Preview"}</button>}</div></div>)}</div></section>}
+import {Plans,Words} from "../components/Ui";
+export function Library({user,setPlan,go}){
+  if(!user)return <section className="band b1" style={{paddingTop:150,minHeight:"70vh"}}><div className="w c"><h2>Sign in to view passes &amp; courses</h2><p style={{color:"var(--mu)"}}>Create a free account or sign in to view Story Pass plans and course rates.</p><button className="btn" onClick={()=>go("signin")}>Sign in <I n="arrow"/></button></div></section>;
+  const sub=!!user.plan;
+  return <section className="band b1" style={{paddingTop:130,minHeight:"80vh"}}>
+    <div className="w">
+      <div className="c rv" style={{marginBottom:24}}>
+        <span className="tag">Passes &amp; Courses</span>
+        <h2><Words t={"Hello, "+user.nick+"!"}/></h2>
+        <p style={{color:"var(--mu)"}}>{sub?"Your "+user.plan+" Story Pass is currently active. Explore Story Pass plans and course rates below.":"Choose a Story Pass plan or enroll in our 2027 Skill Development Program below."}</p>
+      </div>
+
+      <Plans cur={user.plan} onPick={setPlan}/>
+
+      <div className="card rv" style={{marginTop:22,justifyContent:"space-between",flexWrap:"wrap",alignItems:"center",gap:16}}>
+        <div>
+          <span className="lg" style={{background:"var(--lr)",color:"var(--rd)",borderColor:"#FECACA",marginBottom:8}}>Course Rate · Starts May 2027</span>
+          <h3>Skill Development Program 2027 (10 Months + DIY Kit)</h3>
+          <p>Monthly Narrator &amp; Writer modules, live doubt workshops, doorstep DIY Puppet Kit, partner project, YouTube podcast &amp; certificate.</p>
+        </div>
+        <div style={{display:"flex",alignItems:"center",gap:14,flexWrap:"wrap"}}>
+          <b style={{fontFamily:"'Bricolage Grotesque',sans-serif",fontSize:"1.6rem",color:"var(--rd)"}}>₹20,000</b>
+          <button className="btn s" onClick={()=>go("skill2027")}>View Course <I n="arrow"/></button>
+        </div>
+      </div>
+
+      <p style={{color:"var(--mu)",fontSize:".8rem",marginTop:14,textAlign:"center"}}>Demo checkout: no payment is taken.</p>
+    </div>
+  </section>;
+}

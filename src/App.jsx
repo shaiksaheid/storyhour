@@ -1,4 +1,4 @@
-import React,{useState,useEffect} from "react";
+import React,{useState,useEffect,useRef} from "react";
 import {load,save} from "./lib/utils";
 import {NAV,SEED,SEEDP} from "./data";
 import {Shop} from "./pages/Shop";
@@ -10,6 +10,7 @@ import {Sign} from "./pages/Sign";
 import {Library} from "./pages/Library";
 import {Admin} from "./pages/Admin";
 import {Home} from "./pages/Home";
+import {Skill2027} from "./pages/Skill2027";
 import {LG} from "./assets";
 import {I} from "./components/Icon";
 
@@ -21,7 +22,8 @@ const ROUTE_TO_PATH={
   book:"/bookings",
   signin:"/sign-in",
   library:"/library",
-  admin:"/admin"
+  admin:"/admin",
+  skill2027:"/skill-development-2027"
 };
 const PATH_TO_ROUTE=Object.fromEntries(Object.entries(ROUTE_TO_PATH).map(([k,v])=>[v,k]));
 
@@ -40,6 +42,16 @@ const parseRoute=()=>{
   return PATH_TO_ROUTE[raw]||"home";
 };
 
+const scrollTopNow=()=>{
+  const html=document.documentElement;
+  const prev=html.style.scrollBehavior;
+  html.style.scrollBehavior="auto";
+  window.scrollTo(0,0);
+  html.scrollTop=0;
+  document.body.scrollTop=0;
+  html.style.scrollBehavior=prev;
+};
+
 export function App(){
   const [pg,setPg]=useState(parseRoute);
   const [items,setItems]=useState(()=>load("sh_items3",SEED));
@@ -52,15 +64,27 @@ export function App(){
   const [news,setNews]=useState(()=>load("sh_news",[]));
   const [t,setT]=useState("");
   const [menu,setMenu]=useState(false);
+  const navRef=useRef();
+
+  useEffect(()=>{
+    if(!menu)return;
+    const close=e=>{
+      if(navRef.current&&!navRef.current.contains(e.target))setMenu(false);
+    };
+    document.addEventListener("pointerdown",close);
+    return()=>document.removeEventListener("pointerdown",close);
+  },[menu]);
 
   useEffect(()=>{
     if(location.protocol!=="file:"&&(location.hash||location.pathname==="/home")){
       try{window.history.replaceState(null,"",toPath(pg))}catch(e){}
     }
-    const onPop=()=>{setPg(parseRoute());setMenu(false);window.scrollTo(0,0)};
+    const onPop=()=>{setPg(parseRoute());setMenu(false);scrollTopNow()};
     window.addEventListener("popstate",onPop);
     return()=>window.removeEventListener("popstate",onPop);
   },[]);
+
+  useEffect(()=>{scrollTopNow()},[pg]);
 
   useEffect(()=>save("sh_items3",items),[items]);
   useEffect(()=>save("sh_books",books),[books]);
@@ -106,7 +130,7 @@ export function App(){
     }
     setMenu(false);
     setPg(p);
-    window.scrollTo(0,0);
+    scrollTopNow();
   };
   const add=p=>{setCart(cart+1);setT(p.title+" added");setTimeout(()=>setT(""),1800)};
   const user=accts[me]?{...accts[me],email:me}:null;
@@ -114,10 +138,10 @@ export function App(){
   const setPlan=id=>{setAccts({...accts,[me]:{...accts[me],plan:id}});toast("Story Pass activated (demo)")};
   const out=()=>{setMe("");toast("Signed out");go("home")};
   const pid=pg.startsWith("post-")?+pg.slice(5):0;
-  const page=pg==="shop"?<Shop items={items} add={add} go={go} user={user}/>:pg==="about"?<About go={go} ph={ph}/>:pg==="book"?<Book add={b=>setBooks([...books,b])}/>:pg==="blog"?<Blog posts={posts} go={go} addNews={e=>setNews([...news,e])}/>:pid?<Post p={posts.find(x=>x.id===pid)} go={go}/>:pg==="signin"?<Sign accts={accts} setAccts={setAccts} setMe={setMe} go={go}/>:pg==="library"?<Library user={user} items={items} setPlan={setPlan} go={go}/>:pg==="admin"?<Admin items={items} setItems={setItems} books={books} ph={ph} setPh={setPh} posts={posts} setPosts={setPosts} accts={accts} setAccts={setAccts} news={news}/>:<Home go={go} ph={ph} user={user} addNews={e=>setNews([...news,e])}/>;
+  const page=pg==="shop"?<Shop items={items} add={add} go={go} user={user}/>:pg==="skill2027"?<Skill2027 add={b=>setBooks([...books,b])} go={go} user={user}/>:pg==="about"?<About go={go} ph={ph}/>:pg==="book"?<Book add={b=>setBooks([...books,b])}/>:pg==="blog"?<Blog posts={posts} go={go} addNews={e=>setNews([...news,e])}/>:pid?<Post p={posts.find(x=>x.id===pid)} go={go}/>:pg==="signin"?<Sign accts={accts} setAccts={setAccts} setMe={setMe} go={go}/>:pg==="library"?<Library user={user} items={items} setPlan={setPlan} go={go}/>:pg==="admin"?<Admin items={items} setItems={setItems} books={books} ph={ph} setPh={setPh} posts={posts} setPosts={setPosts} accts={accts} setAccts={setAccts} news={news}/>:<Home go={go} ph={ph} user={user} addNews={e=>setNews([...news,e])}/>;
 
   return <>
-    <nav className={menu?"open":""}>
+    <nav ref={navRef} className={menu?"open":""}>
       <div className="w">
         <div className="nav-top">
           <div className="logo" onClick={()=>go("home")}><img src={LG} alt="Story Hour"/></div>

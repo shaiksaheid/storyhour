@@ -13,7 +13,7 @@ const GoogleIcon=()=><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden
 
 export function Sign({accts,setAccts,setMe,go}){
   const [mode,setMode]=useState("in");
-  const [f,setF]=useState({username:"",pw:""});
+  const [f,setF]=useState({username:"",nickname:"",pw:""});
   const [showPw,setShowPw]=useState(false);
   const [err,setErr]=useState("");
 
@@ -22,13 +22,14 @@ export function Sign({accts,setAccts,setMe,go}){
   const sub=async e=>{
     e.preventDefault();
     setErr("");
-    const uname=(f.username||"").trim(),key=uname.toLowerCase(),pw=f.pw||"";
+    const uname=(f.username||"").trim(),nick=(f.nickname||"").trim(),key=uname.toLowerCase(),pw=f.pw||"";
     if(!uname){setErr("Please enter a username.");return}
     const h=await hx(pw);
     if(mode==="up"){
+      if(!nick){setErr("Please enter a nickname.");return}
       if(accts[key]){setErr("This username is already registered. Please sign in.");return}
       if(pw.length<6){setErr("Use at least 6 characters for the password.");return}
-      setAccts({...accts,[key]:{nick:uname,hash:h,plan:null}});
+      setAccts({...accts,[key]:{nick,hash:h,plan:null}});
       setMe(key);
       go("library");
     }else{
@@ -84,6 +85,10 @@ export function Sign({accts,setAccts,setMe,go}){
               Username
               <input type="text" required autoComplete="username" placeholder="Enter your username" value={f.username} onChange={s("username")}/>
             </label>
+            {mode==="up"&&<label>
+              Nickname
+              <input type="text" required placeholder="Scoreboard nickname (e.g. StarTales)" value={f.nickname} onChange={s("nickname")}/>
+            </label>}
             <label>
               Password
               <input type={showPw?"text":"password"} required autoComplete={mode==="in"?"current-password":"new-password"} placeholder="Enter your password" value={f.pw} onChange={s("pw")}/>
